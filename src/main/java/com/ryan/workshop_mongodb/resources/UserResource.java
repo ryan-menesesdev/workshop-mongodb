@@ -1,14 +1,13 @@
 package com.ryan.workshop_mongodb.resources;
 
-import com.ryan.workshop_mongodb.domain.User;
+import com.ryan.workshop_mongodb.dto.UserDTO;
 import com.ryan.workshop_mongodb.service.UserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 @RestController
@@ -21,9 +20,16 @@ public class UserResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<User>> findAll() {
-        List<User> list = userService.findAll();
-        return ResponseEntity.ok().body(list);
+    public ResponseEntity<List<UserDTO>> findAll() {
+        List<UserDTO> listDto = userService.findAll().stream().map(user -> new UserDTO(user)).toList();
+        return ResponseEntity.ok().body(listDto);
     }
+
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<UserDTO> findById(@PathVariable String id) {
+        UserDTO obj = new UserDTO(userService.findById(id));
+        return ResponseEntity.ok().body(obj);
+    }
+    
 
 }
