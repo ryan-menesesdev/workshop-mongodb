@@ -1,6 +1,7 @@
 package com.ryan.workshop_mongodb.service;
 
 import com.ryan.workshop_mongodb.domain.User;
+import com.ryan.workshop_mongodb.dto.UserDTO;
 import com.ryan.workshop_mongodb.repository.UserRepository;
 import org.springframework.stereotype.Service;
 
@@ -27,5 +28,26 @@ public class UserService {
         }
 
         return obj;
+    }
+
+    public User insert(User obj) {
+        return userRepository.insert(obj);
+    }
+
+    public User fromDTO(UserDTO dto) {
+        return new User(dto.getId(), dto.getName(), dto.getEmail());
+    }
+
+    public void delete(String id) {
+        User obj = findById(id);
+        userRepository.delete(obj);
+    }
+
+    public User update(User obj) {
+        User newObj = findById(obj.getId());
+        newObj.setName(obj.getName());
+        newObj.setEmail(obj.getEmail());
+
+        return userRepository.save(newObj);
     }
 }
