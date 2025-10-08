@@ -1,5 +1,6 @@
 package com.ryan.workshop_mongodb.resources;
 
+import com.ryan.workshop_mongodb.domain.Post;
 import com.ryan.workshop_mongodb.domain.User;
 import com.ryan.workshop_mongodb.dto.UserDTO;
 import com.ryan.workshop_mongodb.service.UserService;
@@ -38,6 +39,12 @@ public class UserResource {
     public ResponseEntity<UserDTO> findById(@PathVariable String id) {
         UserDTO obj = new UserDTO(userService.findById(id));
         return ResponseEntity.ok().body(obj);
+    }
+
+    @GetMapping(value = "/{id}/posts")
+    public ResponseEntity<List<Post>> findPosts(@PathVariable String id) {
+        User obj = userService.findById(id);
+        return ResponseEntity.ok().body(obj.getPosts());
     }
 
     @PostMapping
