@@ -1,5 +1,6 @@
 package com.ryan.workshop_mongodb.service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -21,5 +22,14 @@ public class PostService {
 
     public Post findById(String id) {
         return postRepository.findById(id).orElse(null);
+    }
+
+    public List<Post> findByTitle(String text) {
+        return postRepository.searchByTitle(text);
+    }
+
+    public List<Post> fullSearch(String text, LocalDate minDate, LocalDate maxDate) {
+        maxDate.plusDays(1);
+        return postRepository.fullSearch(text, minDate, maxDate);
     }
 }
